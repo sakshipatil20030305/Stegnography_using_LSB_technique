@@ -1,0 +1,130 @@
+# 🖼️ Steganography using LSB Technique  
+
+## 📌 Project Overview  
+This project implements **Image Steganography using the Least Significant Bit (LSB) technique**.  
+Steganography is the practice of hiding secret information inside digital media so that its presence is undetectable. Unlike cryptography, which only secures the data but reveals its existence, steganography conceals the fact that any data is hidden.  
+
+The project allows:  
+- **Encoding:** Hide a secret file inside a BMP image.  
+- **Decoding:** Retrieve the hidden file from the stego image.  
+
+Developed in **C programming**, this project demonstrates concepts of **file handling, bit manipulation, and cybersecurity**.  
+
+
+
+## 🚀 Features  
+- Hide any secret text file inside a BMP image.  
+- Retrieve hidden file with correct extension and size.  
+- Uses a **magic string (`#*`)** to verify hidden content.  
+- Implemented using simple, efficient **LSB substitution**.  
+- Lightweight and fast (works with uncompressed BMP images).  
+
+---
+
+## 📂 Project Structure  
+```
+├── common.h        # Common constants and buffer definitions
+├── decode.c        # Implementation of decoding process
+├── decode.h        # Structures and function prototypes for decoding
+├── encode.c        # (if implemented) Encoding process
+├── encode.h        # (if implemented) Encoding prototypes
+├── types.h         # Custom type definitions and enums
+├── Makefile        # (optional) To compile the project
+└── README.md       # Project documentation
+```
+
+
+## ⚙️ Requirements  
+- **Operating System:** Linux/Windows (with GCC)  
+- **Language:** C Programming  
+- **Compiler:** GCC  
+- **Libraries Used:** stdio.h, stdlib.h, string.h  
+- **Image Format:** BMP (Bitmap)  
+
+
+
+## 🛠️ How It Works  
+
+### **Encoding Process**  
+1. Input cover image (`.bmp`) and secret file (`.txt`).  
+2. Embed a magic string (`#*`) into the image to verify steganography.  
+3. Hide:  
+   - Secret file extension  
+   - Secret file size  
+   - Secret data (bit by bit)  
+4. Output → Stego image with hidden data.  
+
+### **Decoding Process**  
+1. Input stego image (`stego.bmp`).  
+2. Verify magic string.  
+3. Extract file extension, size, and contents.  
+4. Output → Decoded file (`decoded.txt`).  
+
+---
+
+## ▶️ Usage  
+
+### **Compile the Project**  
+```bash
+gcc *.c
+```
+
+### **Encoding**  
+
+./steganography -e beautiful.bmp secret.txt stego.bmp
+```
+
+### **Decoding**  
+
+./steganography -d stego.bmp
+```
+
+
+## 📊 Sample Output  
+
+### Console Logs (Decoding)  
+```
+INFO: Decoding selected
+INFO: Decoding arguments validated
+INFO: Decoding Started
+INFO: Magic string verified
+INFO: Extension size: 3
+INFO: Decoded extension: .txt
+INFO: File size: 15 bytes
+INFO: Output file: decoded.txt
+INFO: Decoding Completed Successfully
+```
+
+### Decoded File (`decoded.txt`)  
+Hello..
+I'm Sakshi Patil
+Believe in yourself; you are your own greatest power.
+
+## 🎯 Applications  
+- **Secure Communication** (defense, government)  
+- **Medical Records Protection**  
+- **Banking and Financial Data Security**  
+- **Digital Watermarking**  
+- **Forensics and Investigation**  
+
+
+## ⚠️ Limitations  
+- Works only with **BMP (uncompressed) images**.  
+- Limited capacity based on cover image size.  
+- Hidden data may be lost if image is compressed/resized.  
+
+
+## 🔮 Future Scope  
+- Support for compressed formats (**JPEG, PNG**).  
+- Integration with **encryption** for dual security.  
+- GUI-based version for user-friendly use.  
+- Expansion to **audio and video steganography**.  
+
+---
+
+## 🏆 Conclusion  
+This project successfully demonstrates how **LSB-based image steganography** can be implemented using C programming. It ensures covert communication by hiding secret files inside images without visible distortion, highlighting the importance of steganography in modern cybersecurity.  
+
+
+✍️ **Developed by:** Sakshi Sharad Patil  
+ 
